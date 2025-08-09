@@ -1,0 +1,10 @@
+{
+  "short_name": "SmartLink",
+  "name": "SmartLink - Intelligent URL Shortener",
+  "icons": [],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#3b82f6",
+  "background_color": "#ffffff",
+  "description": "Create smart short links with QR codes, real-time analytics, custom aliases, and bulk processing"
+}
