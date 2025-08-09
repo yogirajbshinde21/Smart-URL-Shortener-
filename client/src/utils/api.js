@@ -2,11 +2,17 @@
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 export const apiUrl = (endpoint) => {
-  // If we have a proxy, use relative URLs
-  if (process.env.NODE_ENV === 'development' && !process.env.REACT_APP_API_URL) {
-    return endpoint;
+  // Always use the full URL when REACT_APP_API_URL is set (production)
+  if (process.env.REACT_APP_API_URL) {
+    return `${API_BASE_URL}${endpoint}`;
   }
-  return `${API_BASE_URL}${endpoint}`;
+  // Use relative URLs for local development with proxy
+  return endpoint;
+};
+
+// Generate short URL for display/copying
+export const getShortUrl = (shortCode) => {
+  return `${API_BASE_URL}/${shortCode}`;
 };
 
 const apiEndpoints = {

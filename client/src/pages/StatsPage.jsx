@@ -5,6 +5,7 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import QRCode from 'react-qr-code';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import toast from 'react-hot-toast';
+import { apiUrl, getShortUrl } from '../utils/api';
 
 const StatsPage = () => {
   const { shortCode } = useParams();
@@ -14,7 +15,7 @@ const StatsPage = () => {
 
   const fetchStats = useCallback(async () => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/stats/${shortCode}`);
+      const response = await axios.get(apiUrl(`/api/stats/${shortCode}`));
       setStats(response.data);
     } catch (error) {
       setError(error.response?.data?.error || 'Failed to fetch statistics');
@@ -70,7 +71,7 @@ const StatsPage = () => {
     clicks
   }));
 
-  const shortUrl = `http://localhost:5000/${stats.shortCode}`;
+  const shortUrl = getShortUrl(stats.shortCode);
 
   return (
     <div className="max-w-6xl mx-auto">

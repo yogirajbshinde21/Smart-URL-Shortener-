@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import toast from 'react-hot-toast';
+import { apiUrl, getShortUrl } from '../utils/api';
 
 const AdminPage = () => {
   const [urls, setUrls] = useState([]);
@@ -16,7 +17,7 @@ const AdminPage = () => {
   const fetchUrls = async (page = 1) => {
     setLoading(true);
     try {
-      const response = await axios.get(`http://localhost:5000/api/admin/urls?page=${page}&limit=10`);
+      const response = await axios.get(apiUrl(`/api/admin/urls?page=${page}&limit=10`));
       setUrls(response.data.urls);
       setPagination(response.data.pagination);
     } catch (error) {
@@ -180,8 +181,8 @@ const AdminPage = () => {
                       <td className="py-3 px-4">
                         <div className="flex items-center space-x-2">
                           <CopyToClipboard 
-                            text={`http://localhost:5000/${url.shortCode}`}
-                            onCopy={() => handleCopy(`http://localhost:5000/${url.shortCode}`, 'Short URL')}
+                            text={getShortUrl(url.shortCode)}
+                            onCopy={() => handleCopy(getShortUrl(url.shortCode), 'Short URL')}
                           >
                             <button 
                               className="text-blue-600 hover:text-blue-800 text-xs"

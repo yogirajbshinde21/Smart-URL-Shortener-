@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
+import { apiUrl } from '../utils/api';
 
 const BulkPage = () => {
   const [urls, setUrls] = useState(['']);
@@ -40,7 +41,7 @@ const BulkPage = () => {
 
     setLoading(true);
     try {
-      const response = await axios.post('http://localhost:5000/api/bulk-shorten', {
+      const response = await axios.post(apiUrl('/api/bulk-shorten'), {
         urls: validUrls
       });
       setResults(response.data.results);
